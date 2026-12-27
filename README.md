@@ -29,6 +29,15 @@ Up to 7 questions per round, partial answers are fine. Works without memory or a
 視窗會顯示在對話裡；環境不支援時改用瀏覽器開啟，按「送出已答」後把複製的文字貼回對話。
 The window appears in the chat. Where that is not supported it opens in your browser: submit, then paste the copied text back.
 
+### 權限詢問 Permission prompts
+
+第一次使用時，Claude Code 可能會詢問幾次權限，按允許才看得到視窗；不允許就改用文字清單：
+Claude Code may ask for permission a few times. Allow these to get the window; otherwise you get a text list:
+
+- 讀取外掛資料夾裡的 `window.html`（固定模板）Read `window.html`, the fixed template in the plugin folder
+- 在暫存資料夾寫出一個新的 HTML 檔 Write one new HTML file to a temporary folder
+- 用瀏覽器打開那個檔案 Open that file in your browser
+
 ## 範例 Example
 
 你說 You say:
