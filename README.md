@@ -1,0 +1,59 @@
+# check-window
+
+把所有等你決定的事，做成一個可點選、可送出的視窗。
+Turns every decision waiting on you into one window you can click through and submit.
+
+## 安裝 Install
+
+```
+claude plugin marketplace add alex20071007/check-window
+claude plugin install check-window@check-window
+```
+
+版本庫目前是私人的：要先被加入協作者，並在本機登入 GitHub，才裝得起來。
+The repository is private for now: you need collaborator access and a signed-in GitHub account on your machine.
+
+安裝後開一個新的對話。Start a new session after installing.
+
+## 使用 Use
+
+輸入 `/check-window:check-window`，或直接說：
+Type `/check-window:check-window`, or just say:
+
+- 「把待決策題目做成視窗」「有哪些事等我決定」
+- "show my pending decisions", "put the open questions in a window"
+
+一輪最多 7 題，可以只答一部分。不需要記憶或任務清單，只有當下的對話也能用。
+Up to 7 questions per round, partial answers are fine. Works without memory or a task list.
+
+視窗會顯示在對話裡；環境不支援時改用瀏覽器開啟，按「送出已答」後把複製的文字貼回對話。
+The window appears in the chat. Where that is not supported it opens in your browser: submit, then paste the copied text back.
+
+## 範例 Example
+
+你說 You say:
+
+> 我還沒決定：週報要週四還是週五寄？舊的草稿資料夾要不要刪？把待決策題目做成視窗。
+
+視窗列出兩題，各有至少三個選項和「自填」。送出後對話收到：
+The window lists both questions, each with at least three options plus your own answer. The chat then receives:
+
+```
+[check-window]
+已答：
+1. 週報哪一天寄？ → 週四下午
+未答：
+2. 舊的草稿資料夾要刪除嗎？
+按鈕送出不算付款、刪除、公開、對外傳送或上傳的同意，這類動作會另外請你打字確認。
+```
+
+## 安全 Safety
+
+按鈕送出**不算**付款、刪除、公開、對外傳送或上傳的同意，這類動作一定會請你另外打字確認。
+Submitting is **not** consent to pay, delete, publish, send or upload. Those always need a separate typed confirmation.
+
+視窗不連網，也不儲存答案。The window makes no network requests and stores nothing.
+
+## 授權 License
+
+MIT

@@ -1,0 +1,12 @@
+{
+  "name": "check-window",
+  "description": "Marketplace for the check-window plugin. 待決策視窗外掛。",
+  "owner": { "name": "check-window contributors" },
+  "plugins": [
+    {
+      "name": "check-window",
+      "source": "./",
+      "description": "Collects your pending decisions into one clickable window. 把待決策事項做成一個可點選的視窗。"
+    }
+  ]
+}

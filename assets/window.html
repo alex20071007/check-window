@@ -1,0 +1,108 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.cw-alone{color-scheme:light dark;background:light-dark(#fff,#191919)}
+.cw-alone body{max-width:680px;margin:0 auto;padding:16px}
+#cw{--t:var(--text-primary,light-dark(#191919,#eee));--s:var(--text-secondary,light-dark(#555,#aaa));--b:var(--border-strong,light-dark(#bbb,#555));--a:var(--text-accent,light-dark(#185fa5,#85b7eb));--w:var(--text-warning,light-dark(#854f0b,#fac775));--e:var(--text-danger,light-dark(#a32d2d,#f09595));color:var(--t);font:15px/1.6 var(--font-sans,system-ui,sans-serif);overflow-wrap:anywhere}
+#cw fieldset{border:1px solid var(--b);border-radius:12px;padding:12px 16px;margin:0 0 16px;min-width:0}
+#cw legend{font-weight:500;padding:0 6px}
+#cw p{margin:0 0 8px}
+#cw .s{color:var(--s);font-size:13px}#cw .w{color:var(--w);font-size:13px}#cw .e{color:var(--e);font-size:13px}#cw .a{color:var(--a)}
+#cw label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+#cw label>span{flex:1;min-width:0}#cw label .s{display:block}
+#cw input[type=radio]{margin-top:5px;flex:none}
+#cw input[type=text],#cw textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px 8px}
+#cw button{font:inherit;padding:8px 16px;cursor:pointer}
+</style>
+<div id="cw"></div>
+<script type="application/json" id="cw-data">__CHECK_WINDOW_DATA__</script>
+<script>
+(function () {
+  var MAX = 7, root = document.getElementById('cw'), inChat = typeof sendPrompt === 'function';
+  if (!inChat) document.documentElement.classList.add('cw-alone');
+  function el(tag, cls, text, parent) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  var data;
+  try { data = JSON.parse(document.getElementById('cw-data').textContent); } catch (err) { data = null; }
+  if (!data || !Array.isArray(data.questions) || !data.questions.length) {
+    el('p', 'e', '沒有可用的題目資料 / No valid question data', root);
+    return;
+  }
+  var zh = /^zh/i.test(data.lang || '');
+  var T = zh ? {
+    title: '待決策事項', later: '題留到下一輪', source: '來源', night: '建議過夜再決定', effect: '因果', cost: '代價', inferred: '（推論）',
+    other: '自填', submit: '送出已答', none: '請至少回答一題', empty: '請填寫自填內容', answered: '已答', open: '未答',
+    note: '按鈕送出不算付款、刪除、公開、對外傳送或上傳的同意，這類動作會另外請你打字確認。',
+    sent: '答案已放進輸入框，請確認後送出。', copied: '已複製，請貼回對話。', copy: '請複製下面的文字，貼回對話。', sep: '：'
+  } : {
+    title: 'Pending decisions', later: 'more in the next round', source: 'Source', night: 'Sleep on it', effect: 'Effect', cost: 'Cost', inferred: ' (inferred)',
+    other: 'Other', submit: 'Submit answers', none: 'Answer at least one question', empty: 'Fill in your own answer', answered: 'Answered', open: 'Unanswered',
+    note: 'Submitting is not consent to pay, delete, publish, send or upload. Those need a separate typed confirmation.',
+    sent: 'Your answers are in the message box. Check and send.', copied: 'Copied. Paste it back into the chat.', copy: 'Copy the text below and paste it into the chat.', sep: ': '
+  };
+  root.lang = data.lang || 'en';
+  var shown = data.questions.slice(0, MAX), later = Math.max(0, data.questions.length - MAX) + (Number(data.remaining) || 0);
+  el('h2', '', T.title, root).style.cssText = 'font-size:18px;font-weight:500;margin:0 0 8px';
+  if (later > 0) el('p', 's', later + ' ' + T.later, root);
+
+  var rows = shown.map(function (q, i) {
+    var box = el('fieldset', '', '', root), name = 'cw-q' + i;
+    el('legend', '', (i + 1) + '. ' + q.title, box);
+    if (q.background) el('p', 's', q.background, box);
+    if (q.source) el('p', 's', T.source + T.sep + q.source, box);
+    if (q.overnight) el('p', 'w', T.night, box);
+    if (q.warning) el('p', 'w', q.warning, box);
+    function radio(value) {
+      var label = el('label', '', '', box), r = el('input', '', '', label);
+      r.type = 'radio'; r.name = name; r.value = value;
+      return { input: r, body: el('span', '', '', label) };
+    }
+    (q.options || []).forEach(function (o, k) {
+      var body = radio(k).body;
+      el('span', o.recommended ? 'a' : '', (o.recommended ? '★ ' : '') + o.label + (o.inferred ? T.inferred : ''), body);
+      if (o.effect) el('span', 's', T.effect + T.sep + o.effect, body);
+      if (o.cost) el('span', 's', T.cost + T.sep + o.cost, body);
+    });
+    var own = radio('other'), text = el('input', '', '', box), error = el('p', 'e', '', box);
+    own.body.textContent = T.other;
+    text.type = 'text';
+    text.setAttribute('aria-label', q.title + ' ' + T.other);
+    text.setAttribute('aria-describedby', name + '-e');
+    error.id = name + '-e';
+    error.setAttribute('aria-live', 'polite');
+    text.oninput = function () { if (text.value) own.input.checked = true; };
+    box.addEventListener('input', function () { error.textContent = ''; });
+    return { q: q, box: box, text: text, error: error };
+  });
+
+  el('p', 's', T.note, root);
+  var button = el('button', '', T.submit + (inChat ? ' ↗' : ''), root), status = el('p', '', '', root), out;
+  button.type = 'button';
+  status.setAttribute('aria-live', 'polite');
+  button.onclick = function () {
+    var done = [], open = [], bad;
+    rows.forEach(function (r, i) {
+      var pick = r.box.querySelector('input[type=radio]:checked'), head = (i + 1) + '. ' + r.q.title;
+      if (!pick) return open.push(head);
+      var own = pick.value === 'other', answer = own ? r.text.value.trim() : r.q.options[pick.value].label;
+      if (!answer) { r.error.textContent = T.empty; bad = bad || r.text; return; }
+      done.push(head + ' → ' + (own ? T.other + T.sep : '') + answer);
+    });
+    if (bad) { status.textContent = ''; return bad.focus(); }
+    if (!done.length) { status.textContent = T.none; return; }
+    var msg = '[check-window]\n' + T.answered + T.sep + '\n' + done.join('\n') +
+      (open.length ? '\n' + T.open + T.sep + '\n' + open.join('\n') : '') + '\n' + T.note;
+    if (inChat) { sendPrompt(msg); status.textContent = T.sent; return; }
+    if (!out) { out = el('textarea', '', '', root); out.rows = 8; out.readOnly = true; out.setAttribute('aria-label', T.answered); }
+    out.value = msg;
+    out.select();
+    status.textContent = T.copy;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(function () { status.textContent = T.copied; }, function () {});
+  };
+})();
+</script>
