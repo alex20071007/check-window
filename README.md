@@ -1,7 +1,7 @@
 # check-window
 
-把所有等你決定的事，做成一個可點選、可送出的視窗。
-Turns every decision waiting on you into one window you can click through and submit.
+把這個對話裡等你決定的事，做成一個可點選、可送出的視窗。不會列出其他對話或專案的問題。
+Turns the decisions waiting on you in the current conversation into one window you can click through and submit. Questions from other conversations or projects are not included.
 
 ## 安裝 Install
 
