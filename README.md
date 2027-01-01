@@ -10,9 +10,6 @@ claude plugin marketplace add alex20071007/check-window
 claude plugin install check-window@check-window
 ```
 
-版本庫目前是私人的：要先被加入協作者，並在本機登入 GitHub，才裝得起來。
-The repository is private for now: you need collaborator access and a signed-in GitHub account on your machine.
-
 安裝後開一個新的對話。Start a new session after installing.
 
 ## 使用 Use
@@ -23,8 +20,8 @@ Type `/check-window:check-window`, or just say:
 - 「把待決策題目做成視窗」「有哪些事等我決定」
 - "show my pending decisions", "put the open questions in a window"
 
-一輪最多 7 題，可以只答一部分。不需要記憶或任務清單，只有當下的對話也能用。
-Up to 7 questions per round, partial answers are fine. Works without memory or a task list.
+有幾題就列幾題，沒有上限，可以只答一部分。不需要記憶或任務清單，只有當下的對話也能用。
+Every pending question is listed, with no limit. Partial answers are fine. Works without memory or a task list.
 
 視窗會顯示在對話裡；環境不支援時改用瀏覽器開啟，按「送出已答」後把複製的文字貼回對話。
 The window appears in the chat. Where that is not supported it opens in your browser: submit, then paste the copied text back.

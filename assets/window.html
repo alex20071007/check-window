@@ -18,7 +18,7 @@
 <script type="application/json" id="cw-data">__CHECK_WINDOW_DATA__</script>
 <script>
 (function () {
-  var MAX = 7, root = document.getElementById('cw'), inChat = typeof sendPrompt === 'function';
+  var root = document.getElementById('cw'), inChat = typeof sendPrompt === 'function';
   if (!inChat) document.documentElement.classList.add('cw-alone');
   function el(tag, cls, text, parent) {
     var n = document.createElement(tag);
@@ -35,22 +35,20 @@
   }
   var zh = /^zh/i.test(data.lang || '');
   var T = zh ? {
-    title: '待決策事項', later: '題留到下一輪', source: '來源', night: '建議過夜再決定', effect: '因果', cost: '代價', inferred: '（推論）',
+    title: '待決策事項', source: '來源', night: '建議過夜再決定', effect: '因果', cost: '代價', inferred: '（推論）',
     other: '自填', submit: '送出已答', none: '請至少回答一題', empty: '請填寫自填內容', answered: '已答', open: '未答',
     note: '按鈕送出不算付款、刪除、公開、對外傳送或上傳的同意，這類動作會另外請你打字確認。',
     sent: '答案已放進輸入框，請確認後送出。', copied: '已複製，請貼回對話。', copy: '請複製下面的文字，貼回對話。', sep: '：'
   } : {
-    title: 'Pending decisions', later: 'more in the next round', source: 'Source', night: 'Sleep on it', effect: 'Effect', cost: 'Cost', inferred: ' (inferred)',
+    title: 'Pending decisions', source: 'Source', night: 'Sleep on it', effect: 'Effect', cost: 'Cost', inferred: ' (inferred)',
     other: 'Other', submit: 'Submit answers', none: 'Answer at least one question', empty: 'Fill in your own answer', answered: 'Answered', open: 'Unanswered',
     note: 'Submitting is not consent to pay, delete, publish, send or upload. Those need a separate typed confirmation.',
     sent: 'Your answers are in the message box. Check and send.', copied: 'Copied. Paste it back into the chat.', copy: 'Copy the text below and paste it into the chat.', sep: ': '
   };
   root.lang = data.lang || 'en';
-  var shown = data.questions.slice(0, MAX), later = Math.max(0, data.questions.length - MAX) + (Number(data.remaining) || 0);
   el('h2', '', T.title, root).style.cssText = 'font-size:18px;font-weight:500;margin:0 0 8px';
-  if (later > 0) el('p', 's', later + ' ' + T.later, root);
 
-  var rows = shown.map(function (q, i) {
+  var rows = data.questions.map(function (q, i) {
     var box = el('fieldset', '', '', root), name = 'cw-q' + i;
     el('legend', '', (i + 1) + '. ' + q.title, box);
     if (q.background) el('p', 's', q.background, box);
