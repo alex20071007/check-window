@@ -3,7 +3,18 @@
 把這個對話裡等你決定的事，做成一個可點選、可送出的視窗。不會列出其他對話或專案的問題。
 Turns the decisions waiting on you in the current conversation into one window you can click through and submit. Questions from other conversations or projects are not included.
 
+![操作示範：點選答案、自填、送出，再把文字貼回對話。Demo: pick an answer, type your own, submit, paste the text back.](docs/demo.gif)
+
 ## 安裝 Install
+
+Codex（ChatGPT 桌面版或 `codex` 指令 desktop app or CLI）：
+
+```
+codex plugin marketplace add alex20071007/check-window
+codex plugin add check-window@check-window
+```
+
+Claude Code：
 
 ```
 claude plugin marketplace add alex20071007/check-window
@@ -14,8 +25,8 @@ claude plugin install check-window@check-window
 
 ## 使用 Use
 
-輸入 `/check-window:check-window`，或直接說：
-Type `/check-window:check-window`, or just say:
+在 Codex 輸入 `$` 再選 check-window，在 Claude Code 輸入 `/check-window:check-window`，或直接說：
+In Codex type `$` and pick check-window, in Claude Code type `/check-window:check-window`, or just say:
 
 - 「把待決策題目做成視窗」「有哪些事等我決定」
 - "show my pending decisions", "put the open questions in a window"
@@ -28,10 +39,10 @@ The window appears in the chat. Where that is not supported it opens in your bro
 
 ### 權限詢問 Permission prompts
 
-第一次使用時，Claude Code 可能會詢問幾次權限，按允許才看得到視窗；不允許就改用文字清單：
-Claude Code may ask for permission a few times. Allow these to get the window; otherwise you get a text list:
+第一次使用時可能會詢問幾次權限，按允許才看得到視窗；不允許就改用文字清單：
+You may be asked for permission a few times. Allow these to get the window; otherwise you get a text list:
 
-- 讀取外掛資料夾裡的 `window.html`（固定模板）Read `window.html`, the fixed template in the plugin folder
+- 讀取技能資料夾裡的 `assets/window.html`（固定模板）Read `assets/window.html`, the fixed template in the skill folder
 - 在暫存資料夾寫出一個新的 HTML 檔 Write one new HTML file to a temporary folder
 - 用瀏覽器打開那個檔案 Open that file in your browser
 
@@ -62,4 +73,4 @@ Submitting is **not** consent to pay, delete, publish, send or upload. Those alw
 
 ## 授權 License
 
-MIT
+[MIT](LICENSE)
