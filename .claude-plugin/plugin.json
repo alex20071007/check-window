@@ -1,6 +1,6 @@
 {
   "name": "check-window",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Collects the pending decisions of the current conversation into one clickable window you can answer and submit. 把這個對話的待決策事項做成一個可點選、可送出的視窗。",
   "author": { "name": "check-window contributors" },
   "homepage": "https://github.com/alex20071007/check-window",

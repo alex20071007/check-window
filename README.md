@@ -21,12 +21,23 @@ claude plugin marketplace add alex20071007/check-window
 claude plugin install check-window@check-window
 ```
 
+Cursor（Windows PowerShell；Mac 請把 `skills/check-window` 資料夾複製到 `~/.agents/skills/`。On Mac copy the `skills/check-window` folder into `~/.agents/skills/`）：
+
+```
+git clone https://github.com/alex20071007/check-window.git
+New-Item -ItemType Directory -Force "$HOME\.agents\skills"
+Copy-Item -Recurse -Force check-window\skills\check-window "$HOME\.agents\skills\"
+```
+
+也可以試試在 Cursor 的 Customize 選 From GitHub Repository，貼上這個版本庫的網址。
+You can also try Customize > From GitHub Repository in Cursor with this repository's URL.
+
 安裝後開一個新的對話。Start a new session after installing.
 
 ## 使用 Use
 
-在 Codex 輸入 `$` 再選 check-window，在 Claude Code 輸入 `/check-window:check-window`，或直接說：
-In Codex type `$` and pick check-window, in Claude Code type `/check-window:check-window`, or just say:
+在 Codex 輸入 `$` 再選 check-window，在 Claude Code 輸入 `/check-window:check-window`，在 Cursor 輸入 `/` 再選 check-window，或直接說：
+In Codex type `$` and pick check-window, in Claude Code type `/check-window:check-window`, in Cursor type `/` and pick check-window, or just say:
 
 - 「把待決策題目做成視窗」「有哪些事等我決定」
 - "show my pending decisions", "put the open questions in a window"

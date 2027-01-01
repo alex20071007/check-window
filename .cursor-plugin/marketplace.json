@@ -1,0 +1,11 @@
+{
+  "name": "check-window",
+  "owner": { "name": "check-window contributors" },
+  "plugins": [
+    {
+      "name": "check-window",
+      "source": "./",
+      "description": "Collects the pending decisions of the current conversation into one clickable window. 把這個對話的待決策事項做成一個可點選的視窗。"
+    }
+  ]
+}
